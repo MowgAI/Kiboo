@@ -303,9 +303,16 @@ applyLang(lang, false);
   /* ---------- La lecture ---------- */
   let playing = null, run = 0;
   const look = (b, on) => { b.setAttribute("aria-pressed", on); b.innerHTML = tr(on ? "stop" : b.dataset.t); };
+  // Prononciation : ZeMowg se dit « Zemoug » et Mowgli « Mougli » (écrits pour que la voix
+  // de chaque langue les dise bien).
+  const SAY = {
+    fr: [[/ZeMowg/gi, "Zemoug"], [/Mowgli/gi, "Mougli"]],
+    en: [[/ZeMowg/gi, "Zeh-moog"], [/Mowgli/gi, "Moogli"]],
+  };
+  const pronounce = t => SAY[lang].reduce((s, [re, by]) => s.replace(re, by), t);
   function sayOne(text, v) {
     return new Promise(resolve => {
-      const u = new SpeechSynthesisUtterance(text);
+      const u = new SpeechSynthesisUtterance(pronounce(text));
       u.lang = LOCALE[lang]; u.voice = v; u.rate = RATE[lang]; u.pitch = 1.05;
       u.onend = u.onerror = resolve;
       speechSynthesis.speak(u);
