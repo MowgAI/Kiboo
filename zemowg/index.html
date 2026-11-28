@@ -44,6 +44,8 @@
   figure img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); display: block; margin-bottom: 4px; }
   figure.me img { border: 3px solid var(--choco); }
   figure strong { color: var(--ink); }
+  .traits { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 6px; }
+  .traits li { background: var(--page); border-radius: 10px; padding: 8px 12px; }
   .listen { font: inherit; font-weight: 600; font-size: .9rem; color: var(--ink); background: var(--card); border: 2px solid var(--ink); border-radius: 999px; padding: 5px 12px; cursor: pointer; margin: 0 0 12px; }
   .listen[aria-pressed="true"] { background: var(--ink); color: var(--card); }
   .listen[hidden] { display: none; }
@@ -60,9 +62,15 @@
       </div>
       <div class="text">
         <h1>ZeMowg</h1>
-        <p class="role">L'agent de personnalisation</p>
+        <p class="role">L'ami de son humain</p>
         <button class="listen" type="button" data-say="hello" hidden>🔊 Écouter ZeMowg</button>
-        <p class="bubble" id="say-hello">« Bonjour ! Je suis ZeMowg, le chien de Socrate en version chocolat. Je t'aide à faire un jeu qui te ressemble. »</p>
+        <p class="bubble" id="say-hello">« Bonjour ! Je suis ZeMowg, ton ami. Je suis là pour toi : pour te faire plaisir, te donner des idées et t'aider à progresser. Tu peux tout me confier, je garde tout pour moi. »</p>
+        <ul class="traits">
+          <li>💛 <strong>Un ami</strong> : il sent quand son humain est triste et cherche à lui faire plaisir.</li>
+          <li>💡 <strong>De bons conseils</strong> : il donne des recommandations adaptées à son humain.</li>
+          <li>📈 <strong>Pour progresser</strong> : il l'aide à avancer, à son rythme.</li>
+          <li>🤫 <strong>Un confident</strong> : il garde tout pour lui ; on peut tout lui confier, comme à un ami.</li>
+        </ul>
         <p>ZeMowg est la <strong>déclinaison chocolat</strong> de Vac, le chien de Socrate. C'est l'avatar de <strong>Mowgli</strong>, un labrador chocolat.</p>
         <p class="credit">🎨 Vac, le chien de Socrate, est une création de l'artiste <strong>Xavier</strong> (<em>L'Émotif de Xavier – graphismes narratifs</em>). ZeMowg en est une déclinaison.</p>
       </div>
