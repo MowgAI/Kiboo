@@ -5,35 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZeMowg</title>
 <!-- Module indépendant du jeu : la présentation de ZeMowg, l'agent de personnalisation.
-     Les textes sont provisoires (à remplacer par les vrais éléments). -->
+     ZeMowg est une déclinaison de Vac, le chien de Socrate, créé par l'artiste Xavier
+     (« L'Émotif de Xavier – graphismes narratifs »). Toujours citer l'artiste. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --page: #F4F0FA; --ink: #2A2140; --ink-soft: #5E5478;
-    --felt: #5B4A86; --felt-ring: #7A68A8; --card: #FFFFFF; --gold: #C8955F;
+    --felt: #5B4A86; --felt-ring: #7A68A8; --card: #FFFFFF; --choco: #8A5A3B; --line: #DDD3EE;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --page: #1C1729; --ink: #F1ECFA; --ink-soft: #B9AED3; --felt: #4A3B6E; --felt-ring: #634F8C; --card: #2A2340; }
+    :root:not([data-theme="light"]) { --page: #1C1729; --ink: #F1ECFA; --ink-soft: #B9AED3; --felt: #4A3B6E; --felt-ring: #634F8C; --card: #2A2340; --choco: #D69C72; --line: #3E3558; }
   }
-  :root[data-theme="dark"] { --page: #1C1729; --ink: #F1ECFA; --ink-soft: #B9AED3; --felt: #4A3B6E; --felt-ring: #634F8C; --card: #2A2340; }
+  :root[data-theme="dark"] { --page: #1C1729; --ink: #F1ECFA; --ink-soft: #B9AED3; --felt: #4A3B6E; --felt-ring: #634F8C; --card: #2A2340; --choco: #D69C72; --line: #3E3558; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--page); color: var(--ink); font-family: "Fredoka", "Trebuchet MS", system-ui, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 40px; }
-  .stage { background: var(--felt); border: 10px solid var(--felt-ring); border-radius: 28px; padding: 20px; }
+  body { margin: 0; background: var(--page); color: var(--ink); font-family: "Fredoka", "Trebuchet MS", system-ui, sans-serif; line-height: 1.45; }
+  main { max-width: 820px; margin: 0 auto; padding: 24px 16px 40px; }
+  .stage { background: var(--felt); border: 10px solid var(--felt-ring); border-radius: 28px; padding: 20px; display: grid; gap: 18px; }
   .card { background: var(--card); border-radius: 18px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
   .photo { position: relative; aspect-ratio: 1600 / 1131; background: #4b4f53; overflow: hidden; }
   .photo img { width: 100%; height: 100%; object-fit: cover; display: block; animation: arrive 900ms ease-out both; }
   @keyframes arrive { from { transform: scale(1.12); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   .badge { position: absolute; left: 14px; bottom: 14px; background: rgba(0,0,0,.55); color: #fff; padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: .9rem; }
   .text { padding: 18px 20px 22px; }
-  h1 { margin: 0 0 4px; font-size: 2rem; color: var(--gold); letter-spacing: .5px; }
+  h1 { margin: 0 0 2px; font-size: 2.1rem; color: var(--choco); }
+  h2 { margin: 0 0 10px; font-size: 1.3rem; }
   .role { margin: 0 0 14px; color: var(--ink-soft); font-weight: 500; }
-  .bubble { position: relative; background: var(--page); border-radius: 14px; padding: 12px 14px; margin: 0 0 14px; }
+  .bubble { position: relative; background: var(--page); border-radius: 14px; padding: 12px 14px; margin: 0 0 14px; font-weight: 500; }
   .bubble::before { content: ""; position: absolute; top: -10px; left: 28px; border: 10px solid transparent; border-bottom-color: var(--page); border-top: 0; }
-  ul { margin: 0; padding-left: 20px; color: var(--ink-soft); }
-  .todo { color: var(--ink-soft); font-style: italic; font-size: .9rem; margin-top: 14px; }
+  p { margin: 0 0 10px; }
+  .credit { border-left: 4px solid var(--choco); padding: 8px 12px; background: var(--page); border-radius: 0 10px 10px 0; font-size: .95rem; }
+  blockquote { margin: 12px 0; padding: 12px 16px; border-radius: 12px; background: var(--page); font-style: italic; color: var(--ink-soft); }
+  blockquote footer { font-style: normal; font-size: .85rem; margin-top: 6px; }
+  .family { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 6px; }
+  @media (max-width: 560px) { .family { grid-template-columns: repeat(2, 1fr); } }
+  figure { margin: 0; text-align: center; font-size: .9rem; color: var(--ink-soft); }
+  figure img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); display: block; margin-bottom: 4px; }
+  figure.me img { border: 3px solid var(--choco); }
+  figure strong { color: var(--ink); }
+  .todo { color: var(--ink-soft); font-style: italic; font-size: .85rem; margin: 10px 0 0; }
 </style>
 </head>
 <body>
@@ -41,19 +52,40 @@
   <div class="stage">
     <div class="card">
       <div class="photo">
-        <img src="zemowg.webp" alt="ZeMowg, un petit chien en métal doré, assis">
+        <img src="zemowg.webp" alt="ZeMowg, le chien de Socrate en version chocolat, en volume">
         <span class="badge">🐾 ZeMowg</span>
       </div>
       <div class="text">
         <h1>ZeMowg</h1>
         <p class="role">L'agent de personnalisation</p>
-        <p class="bubble">« Bonjour ! Je suis ZeMowg. » <em>(phrase provisoire)</em></p>
-        <ul>
-          <li>Qui il est : à venir</li>
-          <li>Ce qu'il fait : à venir</li>
-          <li>Ce qu'il aime : à venir</li>
-        </ul>
-        <p class="todo">Page de test : les vrais textes arriveront plus tard.</p>
+        <p class="bubble">« Bonjour ! Je suis ZeMowg, le chien de Socrate en version chocolat. Je t'aide à faire un jeu qui te ressemble. »</p>
+        <p>ZeMowg est la <strong>déclinaison chocolat</strong> de Vac, le chien de Socrate. Il rend hommage à <strong>Mowgli</strong>, un labrador chocolat.</p>
+        <p class="credit">🎨 Vac, le chien de Socrate, est une création de l'artiste <strong>Xavier</strong> (<em>L'Émotif de Xavier – graphismes narratifs</em>). ZeMowg en est une déclinaison.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="text">
+        <h2>L'histoire de Vac</h2>
+        <p>Vac était un vrai chien : un <strong>épagneul breton</strong>. C'était le chien de l'oncle de Xavier, élevé par ses grands-parents à Belcaire, dans les Pyrénées.</p>
+        <p>Quand il était enfant, en vacances, Xavier aimait l'observer pendant les après-midi d'été. Plus tard, il en a fait un dessin tout en traits : le chien de Socrate.</p>
+        <blockquote>« Chien que je suis, chiens que nous sommes. Vac était un chien. Un épagneul breton. […] Le chien de ton enfance, le chien de ton adulte. »
+          <footer>— Xavier, <em>Vac le chien, un portrait pour traits</em></footer>
+        </blockquote>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="text">
+        <h2>La famille de Vac</h2>
+        <p>Vac change de couleur et de matière : en sculpture, sur une toile, sur un t-shirt… et en chocolat.</p>
+        <div class="family">
+          <figure><img src="vac-blanc.webp" alt="Vac en sculpture blanche" loading="lazy"><strong>Vac blanc</strong><br>en volume</figure>
+          <figure><img src="vac-bleu.webp" alt="Vac noir sur une toile bleue" loading="lazy"><strong>Vac bleu</strong><br>sur toile</figure>
+          <figure><img src="vac-jaune.webp" alt="Vac jaune sur un t-shirt noir" loading="lazy"><strong>Vac jaune</strong><br>sur t-shirt</figure>
+          <figure class="me"><img src="zemowg.webp" alt="ZeMowg, Vac en chocolat" loading="lazy"><strong>ZeMowg</strong><br>chocolat</figure>
+        </div>
+        <p class="todo">Page de test : textes à relire et à compléter.</p>
       </div>
     </div>
   </div>
