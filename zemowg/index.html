@@ -44,6 +44,9 @@
   figure img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); display: block; margin-bottom: 4px; }
   figure.me img { border: 3px solid var(--choco); }
   figure strong { color: var(--ink); }
+  .listen { font: inherit; font-weight: 600; font-size: .9rem; color: var(--ink); background: var(--card); border: 2px solid var(--ink); border-radius: 999px; padding: 5px 12px; cursor: pointer; margin: 0 0 12px; }
+  .listen[aria-pressed="true"] { background: var(--ink); color: var(--card); }
+  .listen[hidden] { display: none; }
   .todo { color: var(--ink-soft); font-style: italic; font-size: .85rem; margin: 10px 0 0; }
 </style>
 </head>
@@ -58,7 +61,8 @@
       <div class="text">
         <h1>ZeMowg</h1>
         <p class="role">L'agent de personnalisation</p>
-        <p class="bubble">« Bonjour ! Je suis ZeMowg, le chien de Socrate en version chocolat. Je t'aide à faire un jeu qui te ressemble. »</p>
+        <button class="listen" type="button" data-say="hello" hidden>🔊 Écouter ZeMowg</button>
+        <p class="bubble" id="say-hello">« Bonjour ! Je suis ZeMowg, le chien de Socrate en version chocolat. Je t'aide à faire un jeu qui te ressemble. »</p>
         <p>ZeMowg est la <strong>déclinaison chocolat</strong> de Vac, le chien de Socrate. C'est l'avatar de <strong>Mowgli</strong>, un labrador chocolat.</p>
         <p class="credit">🎨 Vac, le chien de Socrate, est une création de l'artiste <strong>Xavier</strong> (<em>L'Émotif de Xavier – graphismes narratifs</em>). ZeMowg en est une déclinaison.</p>
       </div>
@@ -67,6 +71,7 @@
     <div class="card">
       <div class="text">
         <h2>L'histoire de Vac</h2>
+        <button class="listen" type="button" data-say="story" hidden>🔊 Écouter l'histoire</button>
         <p>Vac était un vrai chien : un <strong>épagneul breton</strong>. C'était le chien de l'oncle de Xavier, élevé par ses grands-parents à Belcaire, dans les Pyrénées.</p>
         <p>Quand il était enfant, en vacances, Xavier aimait l'observer pendant les après-midi d'été. Plus tard, il en a fait un dessin tout en traits : le chien de Socrate.</p>
         <blockquote>« Chien que je suis, chiens que nous sommes. Vac était un chien. Un épagneul breton. […] Le chien de ton enfance, le chien de ton adulte. »
@@ -90,5 +95,115 @@
     </div>
   </div>
 </main>
+<script>
+"use strict";
+/* La voix de ZeMowg : la voix d'homme la plus sympa de l'appareil (de préférence une voix
+   « naturelle »), et de temps en temps (pas souvent) un petit aboiement doux, fait avec
+   Web Audio (pas de fichier son). Un deuxième clic sur le bouton arrête la lecture. */
+(() => {
+  const ok = "speechSynthesis" in window;
+  // Voix d'homme françaises connues, de la plus chaleureuse à la moins sympa.
+  const MALE = ["Thomas", "Henri", "Paul", "Rémy", "Antoine", "Nicolas", "Jérôme", "Mathieu", "Daniel", "Claude", "Fabrice", "Alain", "Jacques"];
+  const fine = v => /natural|online|premium|enhanced|amélior|neural|siri/i.test(v.name);
+  let voices = [];
+  const load = () => { voices = speechSynthesis.getVoices().filter(v => /^fr/i.test(v.lang)); show(); };
+  function pickVoice() {
+    for (const good of [true, false]) for (const n of MALE) {
+      const v = voices.find(x => x.name.includes(n) && fine(x) === good);
+      if (v) return v;
+    }
+    return voices.find(v => /\bmale\b|homme/i.test(v.name)) || voices[0] || null;
+  }
+  const buttons = [...document.querySelectorAll("[data-say]")];
+  const show = () => buttons.forEach(b => { b.hidden = !voices.length; });
+  if (ok) { load(); speechSynthesis.addEventListener("voiceschanged", load); }
+
+  // Le texte à lire : la bulle de ZeMowg, ou l'histoire (titre de la citation compris).
+  const TEXT = {
+    hello: () => document.getElementById("say-hello").textContent.replace(/[«»]/g, ""),
+    story: () => [...document.querySelectorAll("[data-say=story] ~ p, [data-say=story] ~ blockquote")]
+      .map(e => e.textContent.replace(/[«»—\[\]…]/g, " ")).join(" "),
+  };
+
+  /* ---------- Le petit aboiement ---------- */
+  let ctx = null;
+  function bark() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    ctx = ctx || new AC();
+    if (ctx.state === "suspended") ctx.resume();
+    const t0 = ctx.currentTime + 0.02;
+    // Deux « wouf » graves et doux, comme un labrador content.
+    [0, 0.24].forEach((x, i) => {
+      const t = t0 + x, d = 0.16;
+      const out = ctx.createGain();
+      const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 900;
+      out.gain.setValueAtTime(0.0001, t);
+      out.gain.exponentialRampToValueAtTime(0.16, t + 0.015);
+      out.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      lp.connect(out); out.connect(ctx.destination);
+      const o = ctx.createOscillator(); o.type = "triangle";
+      o.frequency.setValueAtTime(i ? 230 : 250, t);
+      o.frequency.exponentialRampToValueAtTime(120, t + d);
+      o.connect(lp); o.start(t); o.stop(t + d + 0.02);
+      // Un souffle léger pour que ça sonne comme un aboiement, pas comme une note.
+      const buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * d), ctx.sampleRate);
+      const ch = buf.getChannelData(0);
+      for (let k = 0; k < ch.length; k++) ch[k] = (Math.random() * 2 - 1) * 0.5;
+      const n = ctx.createBufferSource(); n.buffer = buf;
+      const ng = ctx.createGain(); ng.gain.value = 0.5;
+      n.connect(ng); ng.connect(lp); n.start(t);
+    });
+  }
+  // Pas souvent : la première fois qu'il parle (pour dire bonjour), puis environ une fois sur cinq,
+  // et jamais deux fois de suite.
+  let spoken = 0, lastBarked = false;
+  function wantBark() {
+    const yes = spoken === 0 || (!lastBarked && Math.random() < 0.2);
+    spoken++; lastBarked = yes;
+    return yes;
+  }
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  /* ---------- La lecture ---------- */
+  let playing = null, run = 0;
+  function look(b, on) {
+    b.setAttribute("aria-pressed", on);
+    b.textContent = on ? "⏹ Arrêter" : b.dataset.label;
+  }
+  function sayOne(text, v) {
+    return new Promise(resolve => {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "fr-FR"; u.voice = v; u.rate = 1.12; u.pitch = 1.05;
+      u.onend = u.onerror = resolve;
+      speechSynthesis.speak(u);
+    });
+  }
+  async function say(b) {
+    const me = ++run, v = pickVoice();
+    if (!v) return;
+    // Phrase par phrase : l'aboiement vient entre deux phrases, au hasard.
+    const parts = TEXT[b.dataset.say]().replace(/\s+/g, " ").trim().match(/[^.!?]+[.!?]*/g) || [];
+    const at = wantBark() ? Math.floor(Math.random() * Math.min(parts.length, 2)) : -1;
+    for (let i = 0; i < parts.length; i++) {
+      if (i === at) { bark(); await wait(650); }
+      if (me !== run) return;
+      await sayOne(parts[i].trim(), v);
+      if (me !== run) return;
+    }
+    if (playing === b) { playing = null; look(b, false); }
+  }
+  for (const b of buttons) {
+    b.dataset.label = b.textContent;
+    b.onclick = () => {
+      speechSynthesis.cancel(); run++;
+      if (playing === b) { playing = null; look(b, false); return; }
+      if (playing) look(playing, false);
+      playing = b; look(b, true);
+      say(b);
+    };
+  }
+})();
+</script>
 </body>
 </html>
