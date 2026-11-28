@@ -58,7 +58,9 @@
   .langs button[aria-pressed="true"] { background: var(--ink); color: var(--card); }
   .listen { font: inherit; font-weight: 600; font-size: .9rem; color: var(--ink); background: var(--card); border: 2px solid var(--ink); border-radius: 999px; padding: 5px 12px; cursor: pointer; margin: 0 0 12px; }
   .listen[aria-pressed="true"] { background: var(--ink); color: var(--card); }
-  .listen[hidden] { display: none; }
+  .listen[hidden], .voice-pick[hidden] { display: none; }
+  .voice-pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; font-size: .9rem; color: var(--ink-soft); font-weight: 600; }
+  .voice-pick select { font: inherit; font-weight: 500; max-width: 220px; padding: 4px 8px; border-radius: 10px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); }
   .todo { color: var(--ink-soft); font-style: italic; font-size: .85rem; margin: 10px 0 0; }
 </style>
 </head>
@@ -75,6 +77,8 @@
         <h1>ZeMowg</h1>
         <p class="role" data-t="role">L'ami de son humain</p>
         <button class="listen" type="button" data-say="hello" data-t="listenHello" hidden>🔊 Écouter ZeMowg</button>
+        <label class="voice-pick" hidden><span data-t="voiceLabel">🎙️ Voix de ZeMowg</span>
+          <select id="voice-menu"></select></label>
         <p class="bubble" id="say-hello" data-t="hello">« Bonjour ! Je suis ZeMowg, ton ami. Je suis là pour toi : pour te faire plaisir, te donner des idées et t'aider à progresser. Tu peux tout me confier, je garde tout pour moi. »</p>
         <ul class="traits">
           <li data-t="t1">💛 <strong>Un ami</strong> : il sent quand son humain est triste et cherche à lui faire plaisir.</li>
@@ -198,11 +202,16 @@ const EN = {
   v4: "<strong>ZeMowg</strong><br>chocolate", v4Alt: "ZeMowg, Vac in chocolate",
   todo: "Test page: texts to be reviewed and completed.",
   stop: "⏹ Stop",
+  voiceLabel: "🎙️ ZeMowg's voice",
+  voiceAuto: "Automatic (male voice)",
+  voiceTest: "Hello, I'm ZeMowg!",
 };
 const FR = {};                                  // le texte d'origine de la page, gardé au chargement
 for (const el of document.querySelectorAll("[data-t]")) FR[el.dataset.t] = el.innerHTML;
 for (const el of document.querySelectorAll("[data-t-alt]")) FR[el.dataset.tAlt] = el.alt;
 FR.stop = "⏹ Arrêter";
+FR.voiceAuto = "Automatique (voix d'homme)";
+FR.voiceTest = "Bonjour, je suis ZeMowg !";
 
 const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
 function startLang() {
@@ -236,13 +245,18 @@ applyLang(lang, false);
     en: ["Daniel", "Guy", "Ryan", "Thomas", "Arthur", "Oliver", "George", "Alex", "Eric", "Aaron", "Fred", "Gordon", "Rishi", "UK English Male"],
   };
   const LOCALE = { fr: "fr-FR", en: "en-GB" };
-  const RATE = { fr: 1.12, en: 1.0 };
+  const RATE = { fr: 1.05, en: 0.95 };
+  const PITCH = 0.95;                          // un peu plus grave que la normale : plus chaleureux
+  // La voix choisie dans le menu « Voix de ZeMowg », gardée par langue dans ce navigateur.
+  const VKEY = "kiboo.zemowg.voice.";
   const fine = v => /natural|online|premium|enhanced|amélior|neural|siri/i.test(v.name);
   let all = [];
   const voices = () => all.filter(v => v.lang.toLowerCase().startsWith(lang));
   const load = () => { all = speechSynthesis.getVoices(); show(); };
   function pickVoice() {
     const list = voices();
+    const chosen = list.find(v => v.name === store(VKEY + lang));
+    if (chosen) return chosen;
     for (const good of [true, false]) for (const n of MALE[lang]) {
       const v = list.find(x => x.name.includes(n) && fine(x) === good);
       if (v) return v;
@@ -250,7 +264,26 @@ applyLang(lang, false);
     return list.find(v => /\bmale\b|homme/i.test(v.name)) || list[0] || null;
   }
   const buttons = [...document.querySelectorAll("[data-say]")];
-  const show = () => buttons.forEach(b => { b.hidden = !voices().length; });
+  // Le menu des voix : « Automatique » (la meilleure voix d'homme trouvée), puis les voix de la
+  // langue installées sur l'appareil, les voix d'homme connues en premier.
+  const menu = document.getElementById("voice-menu");
+  function fillMenu() {
+    const list = voices(), cur = store(VKEY + lang) || "";
+    const male = v => MALE[lang].some(n => v.name.includes(n));
+    const sorted = [...list].sort((a, b) => male(b) - male(a) || fine(b) - fine(a));
+    menu.innerHTML = `<option value="">${tr("voiceAuto")}</option>` + sorted.map(v => {
+      const n = v.name.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+      return `<option value="${n}"${v.name === cur ? " selected" : ""}>${n}</option>`;
+    }).join("");
+    menu.closest(".voice-pick").hidden = !list.length;
+  }
+  menu.onchange = () => {
+    store(VKEY + lang, menu.value);
+    stopAll();
+    const v = pickVoice();
+    if (v) sayOne(tr("voiceTest"), v);          // pour entendre tout de suite la voix choisie
+  };
+  const show = () => { buttons.forEach(b => { b.hidden = !voices().length; }); fillMenu(); };
   if (ok) { load(); speechSynthesis.addEventListener("voiceschanged", load); }
 
   // Le texte à lire : la bulle de ZeMowg, ou l'histoire (titre de la citation compris).
@@ -313,7 +346,7 @@ applyLang(lang, false);
   function sayOne(text, v) {
     return new Promise(resolve => {
       const u = new SpeechSynthesisUtterance(pronounce(text));
-      u.lang = LOCALE[lang]; u.voice = v; u.rate = RATE[lang]; u.pitch = 1.05;
+      u.lang = LOCALE[lang]; u.voice = v; u.rate = RATE[lang]; u.pitch = PITCH;
       u.onend = u.onerror = resolve;
       speechSynthesis.speak(u);
     });
