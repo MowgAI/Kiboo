@@ -53,6 +53,9 @@
   .puppies img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 4px; }
   .traits { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 6px; }
   .traits li { background: var(--page); border-radius: 10px; padding: 8px 12px; }
+  .langs { display: flex; justify-content: flex-end; gap: 6px; margin: 0 0 10px; }
+  .langs button { font: inherit; font-weight: 600; border: 2px solid var(--ink); background: var(--card); color: var(--ink); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--ink); color: var(--card); }
   .listen { font: inherit; font-weight: 600; font-size: .9rem; color: var(--ink); background: var(--card); border: 2px solid var(--ink); border-radius: 999px; padding: 5px 12px; cursor: pointer; margin: 0 0 12px; }
   .listen[aria-pressed="true"] { background: var(--ink); color: var(--card); }
   .listen[hidden] { display: none; }
@@ -61,56 +64,57 @@
 </head>
 <body>
 <main>
+  <nav class="langs" aria-label="Langue / Language"><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button></nav>
   <div class="stage">
     <div class="card">
       <div class="photo">
-        <img src="zemowg.webp" alt="ZeMowg, le chien de Socrate en version chocolat, en volume">
+        <img src="zemowg.webp" data-t-alt="zemowgAlt" alt="ZeMowg, le chien de Socrate en version chocolat, en volume">
         <span class="badge">🐾 ZeMowg</span>
       </div>
       <div class="text">
         <h1>ZeMowg</h1>
-        <p class="role">L'ami de son humain</p>
-        <button class="listen" type="button" data-say="hello" hidden>🔊 Écouter ZeMowg</button>
-        <p class="bubble" id="say-hello">« Bonjour ! Je suis ZeMowg, ton ami. Je suis là pour toi : pour te faire plaisir, te donner des idées et t'aider à progresser. Tu peux tout me confier, je garde tout pour moi. »</p>
+        <p class="role" data-t="role">L'ami de son humain</p>
+        <button class="listen" type="button" data-say="hello" data-t="listenHello" hidden>🔊 Écouter ZeMowg</button>
+        <p class="bubble" id="say-hello" data-t="hello">« Bonjour ! Je suis ZeMowg, ton ami. Je suis là pour toi : pour te faire plaisir, te donner des idées et t'aider à progresser. Tu peux tout me confier, je garde tout pour moi. »</p>
         <ul class="traits">
-          <li>💛 <strong>Un ami</strong> : il sent quand son humain est triste et cherche à lui faire plaisir.</li>
-          <li>💡 <strong>De bons conseils</strong> : il donne des recommandations adaptées à son humain.</li>
-          <li>📈 <strong>Pour progresser</strong> : il l'aide à avancer, à son rythme.</li>
-          <li>🤫 <strong>Un confident</strong> : il garde tout pour lui ; on peut tout lui confier, comme à un ami.</li>
+          <li data-t="t1">💛 <strong>Un ami</strong> : il sent quand son humain est triste et cherche à lui faire plaisir.</li>
+          <li data-t="t2">💡 <strong>De bons conseils</strong> : il donne des recommandations adaptées à son humain.</li>
+          <li data-t="t3">📈 <strong>Pour progresser</strong> : il l'aide à avancer, à son rythme.</li>
+          <li data-t="t4">🤫 <strong>Un confident</strong> : il garde tout pour lui ; on peut tout lui confier, comme à un ami.</li>
         </ul>
-        <p>ZeMowg est la <strong>déclinaison chocolat</strong> de Vac, le chien de Socrate. C'est l'avatar de <strong>Mowgli</strong>, un adorable labrador chocolat.</p>
-        <p class="credit">🎨 Vac, le chien de Socrate, est une création de l'artiste <strong>Xavier</strong> (<em>L'Émotif de Xavier – graphismes narratifs</em>). ZeMowg en est une déclinaison.</p>
+        <p data-t="what">ZeMowg est la <strong>déclinaison chocolat</strong> de Vac, le chien de Socrate. C'est l'avatar de <strong>Mowgli</strong>, un adorable labrador chocolat.</p>
+        <p class="credit" data-t="credit">🎨 Vac, le chien de Socrate, est une création de l'artiste <strong>Xavier</strong> (<em>L'Émotif de Xavier – graphismes narratifs</em>). ZeMowg en est une déclinaison.</p>
       </div>
     </div>
 
     <div class="card">
-      <img class="real" src="mowgli.webp" alt="Mowgli, un labrador chocolat, couché sur le carrelage, qui regarde de côté" loading="lazy">
+      <img class="real" src="mowgli.webp" data-t-alt="realAlt" alt="Mowgli, un labrador chocolat, couché sur le carrelage, qui regarde de côté" loading="lazy">
       <div class="text">
-        <h2>🐶 Le vrai Mowgli</h2>
-        <p>Voici Mowgli, l'adorable labrador chocolat dont ZeMowg est l'avatar.</p>
+        <h2 data-t="realTitle">🐶 Le vrai Mowgli</h2>
+        <p data-t="realText">Voici Mowgli, l'adorable labrador chocolat dont ZeMowg est l'avatar.</p>
         <details class="more">
-          <summary>📸 En savoir plus sur Mowgli</summary>
-          <h3>🍼 Bébé</h3>
+          <summary data-t="more">📸 En savoir plus sur Mowgli</summary>
+          <h3 data-t="baby">🍼 Bébé</h3>
           <div class="puppies">
-            <figure><img src="mowgli-bebe-1.webp" alt="Mowgli bébé, couché sur un coussin tout doux" loading="lazy">Bien au chaud</figure>
-            <figure><img src="mowgli-bebe-2.webp" alt="Mowgli bébé, assis contre un mur, qui prend la pose" loading="lazy">Il prend la pose</figure>
-            <figure><img src="mowgli-bebe-3.webp" alt="Mowgli bébé qui mordille une manette de jeu" loading="lazy">Déjà fan de jeux !</figure>
-            <figure><img src="mowgli-bebe-4.webp" alt="Mowgli bébé assis sur la porte du lave-vaisselle" loading="lazy">Il inspecte la vaisselle</figure>
-            <figure><img src="mowgli-bebe-5.webp" alt="Mowgli bébé qui dort sur un plaid" loading="lazy">Gros dodo</figure>
+            <figure><img src="mowgli-bebe-1.webp" data-t-alt="f1Alt" alt="Mowgli bébé, couché sur un coussin tout doux" loading="lazy"><span data-t="f1">Bien au chaud</span></figure>
+            <figure><img src="mowgli-bebe-2.webp" data-t-alt="f2Alt" alt="Mowgli bébé, assis contre un mur, qui prend la pose" loading="lazy"><span data-t="f2">Il prend la pose</span></figure>
+            <figure><img src="mowgli-bebe-3.webp" data-t-alt="f3Alt" alt="Mowgli bébé qui mordille une manette de jeu" loading="lazy"><span data-t="f3">Déjà fan de jeux !</span></figure>
+            <figure><img src="mowgli-bebe-4.webp" data-t-alt="f4Alt" alt="Mowgli bébé assis sur la porte du lave-vaisselle" loading="lazy"><span data-t="f4">Il inspecte la vaisselle</span></figure>
+            <figure><img src="mowgli-bebe-5.webp" data-t-alt="f5Alt" alt="Mowgli bébé qui dort sur un plaid" loading="lazy"><span data-t="f5">Gros dodo</span></figure>
           </div>
-          <h3>🎒 Ado</h3>
+          <h3 data-t="teen">🎒 Ado</h3>
           <div class="puppies">
-            <figure><img src="mowgli-ado-1.webp" alt="Mowgli ado qui regarde en l'air, à côté d'une chaise de jardin" loading="lazy">Le nez au vent</figure>
-            <figure><img src="mowgli-ado-2.webp" alt="Mowgli ado avec des lunettes de soleil" loading="lazy">Trop cool</figure>
-            <figure><img src="mowgli-ado-3.webp" alt="Mowgli ado, la tête au vent, en balade en voiture" loading="lazy">Les oreilles au vent</figure>
-            <figure><img src="mowgli-ado-4.webp" alt="Mowgli ado avec sa peluche bleue dans la gueule" loading="lazy">Avec son doudou</figure>
+            <figure><img src="mowgli-ado-1.webp" data-t-alt="f6Alt" alt="Mowgli ado qui regarde en l'air, à côté d'une chaise de jardin" loading="lazy"><span data-t="f6">Le nez au vent</span></figure>
+            <figure><img src="mowgli-ado-2.webp" data-t-alt="f7Alt" alt="Mowgli ado avec des lunettes de soleil" loading="lazy"><span data-t="f7">Trop cool</span></figure>
+            <figure><img src="mowgli-ado-3.webp" data-t-alt="f8Alt" alt="Mowgli ado, la tête au vent, en balade en voiture" loading="lazy"><span data-t="f8">Les oreilles au vent</span></figure>
+            <figure><img src="mowgli-ado-4.webp" data-t-alt="f9Alt" alt="Mowgli ado avec sa peluche bleue dans la gueule" loading="lazy"><span data-t="f9">Avec son doudou</span></figure>
           </div>
-          <h3>🐕 Aujourd'hui</h3>
+          <h3 data-t="today">🐕 Aujourd'hui</h3>
           <div class="puppies">
-            <figure><img src="mowgli-grand-1.webp" alt="Portrait de Mowgli adulte, ses yeux couleur miel" loading="lazy">Ses yeux couleur miel</figure>
-            <figure><img src="mowgli-grand-2.webp" alt="Mowgli adulte en noir et blanc, avec des lunettes de soleil" loading="lazy">La star</figure>
-            <figure><img src="mowgli-grand-3.webp" alt="Mowgli qui bâille au soleil, à côté d'une peluche de lapin" loading="lazy">Grand bâillement au soleil</figure>
-            <figure><img src="mowgli-grand-4.webp" alt="Mowgli couché sur le dos, qui mordille un t-shirt" loading="lazy">Câlin sur le canapé</figure>
+            <figure><img src="mowgli-grand-1.webp" data-t-alt="f10Alt" alt="Portrait de Mowgli adulte, ses yeux couleur miel" loading="lazy"><span data-t="f10">Ses yeux couleur miel</span></figure>
+            <figure><img src="mowgli-grand-2.webp" data-t-alt="f11Alt" alt="Mowgli adulte en noir et blanc, avec des lunettes de soleil" loading="lazy"><span data-t="f11">La star</span></figure>
+            <figure><img src="mowgli-grand-3.webp" data-t-alt="f12Alt" alt="Mowgli qui bâille au soleil, à côté d'une peluche de lapin" loading="lazy"><span data-t="f12">Grand bâillement au soleil</span></figure>
+            <figure><img src="mowgli-grand-4.webp" data-t-alt="f13Alt" alt="Mowgli couché sur le dos, qui mordille un t-shirt" loading="lazy"><span data-t="f13">Câlin sur le canapé</span></figure>
           </div>
         </details>
       </div>
@@ -118,11 +122,11 @@
 
     <div class="card">
       <div class="text">
-        <h2>L'histoire de Vac</h2>
-        <button class="listen" type="button" data-say="story" hidden>🔊 Écouter l'histoire</button>
-        <p>Vac était un vrai chien : un <strong>épagneul breton</strong>. C'était le chien de l'oncle de Xavier, élevé par ses grands-parents à Belcaire, dans les Pyrénées.</p>
-        <p>Quand il était enfant, en vacances, Xavier aimait l'observer pendant les après-midi d'été. Plus tard, il en a fait un dessin tout en traits : le chien de Socrate.</p>
-        <blockquote>« Chien que je suis, chiens que nous sommes. Vac était un chien. Un épagneul breton. […] Le chien de ton enfance, le chien de ton adulte. »
+        <h2 data-t="storyTitle">L'histoire de Vac</h2>
+        <button class="listen" type="button" data-say="story" data-t="listenStory" hidden>🔊 Écouter l'histoire</button>
+        <p data-t="s1">Vac était un vrai chien : un <strong>épagneul breton</strong>. C'était le chien de l'oncle de Xavier, élevé par ses grands-parents à Belcaire, dans les Pyrénées.</p>
+        <p data-t="s2">Quand il était enfant, en vacances, Xavier aimait l'observer pendant les après-midi d'été. Plus tard, il en a fait un dessin tout en traits : le chien de Socrate.</p>
+        <blockquote data-t="quote">« Chien que je suis, chiens que nous sommes. Vac était un chien. Un épagneul breton. […] Le chien de ton enfance, le chien de ton adulte. »
           <footer>— Xavier, <em>Vac le chien, un portrait pour traits</em></footer>
         </blockquote>
       </div>
@@ -130,47 +134,130 @@
 
     <div class="card">
       <div class="text">
-        <h2>La famille de Vac</h2>
-        <p>Vac change de couleur et de matière : en sculpture, sur une toile, sur un t-shirt… et en chocolat.</p>
+        <h2 data-t="familyTitle">La famille de Vac</h2>
+        <p data-t="familyText">Vac change de couleur et de matière : en sculpture, sur une toile, sur un t-shirt… et en chocolat.</p>
         <div class="family">
-          <figure><img src="vac-blanc.webp" alt="Vac en sculpture blanche" loading="lazy"><strong>Vac blanc</strong><br>en volume</figure>
-          <figure><img src="vac-bleu.webp" alt="Vac noir sur une toile bleue" loading="lazy"><strong>Vac bleu</strong><br>sur toile</figure>
-          <figure><img src="vac-jaune.webp" alt="Vac jaune sur un t-shirt noir" loading="lazy"><strong>Vac jaune</strong><br>sur t-shirt</figure>
-          <figure class="me"><img src="zemowg.webp" alt="ZeMowg, Vac en chocolat" loading="lazy"><strong>ZeMowg</strong><br>chocolat</figure>
+          <figure><img src="vac-blanc.webp" data-t-alt="v1Alt" alt="Vac en sculpture blanche" loading="lazy"><span data-t="v1"><strong>Vac blanc</strong><br>en volume</span></figure>
+          <figure><img src="vac-bleu.webp" data-t-alt="v2Alt" alt="Vac noir sur une toile bleue" loading="lazy"><span data-t="v2"><strong>Vac bleu</strong><br>sur toile</span></figure>
+          <figure><img src="vac-jaune.webp" data-t-alt="v3Alt" alt="Vac jaune sur un t-shirt noir" loading="lazy"><span data-t="v3"><strong>Vac jaune</strong><br>sur t-shirt</span></figure>
+          <figure class="me"><img src="zemowg.webp" data-t-alt="v4Alt" alt="ZeMowg, Vac en chocolat" loading="lazy"><span data-t="v4"><strong>ZeMowg</strong><br>chocolat</span></figure>
         </div>
-        <p class="todo">Page de test : textes à relire et à compléter.</p>
+        <p class="todo" data-t="todo">Page de test : textes à relire et à compléter.</p>
       </div>
     </div>
   </div>
 </main>
 <script>
 "use strict";
-/* La voix de ZeMowg : la voix d'homme la plus sympa de l'appareil (de préférence une voix
-   « naturelle »), et de temps en temps (pas souvent) un petit aboiement doux, fait avec
-   Web Audio (pas de fichier son). Un deuxième clic sur le bouton arrête la lecture. */
+/* =====================================================================
+   LANGUES : le texte français est dans la page ; EN contient la traduction
+   anglaise de chaque élément marqué data-t (son contenu) ou data-t-alt
+   (texte de l'image). Langue choisie : ?lang=fr|en, sinon le dernier choix
+   (kiboo.zemowg.lang), sinon la langue de Kiboo (kiboo.lang, même site),
+   sinon celle du navigateur. Une autre langue que le français → anglais.
+   ===================================================================== */
+const EN = {
+  zemowgAlt: "ZeMowg, Socrates' dog in a chocolate version, in 3D",
+  role: "His human's friend",
+  listenHello: "🔊 Listen to ZeMowg",
+  hello: "“Hello! I'm ZeMowg, your friend. I'm here for you: to make you happy, give you ideas and help you get better. You can tell me anything, I keep it all to myself.”",
+  t1: "💛 <strong>A friend</strong>: he can tell when his human is sad and tries to cheer them up.",
+  t2: "💡 <strong>Good advice</strong>: he gives recommendations suited to his human.",
+  t3: "📈 <strong>To get better</strong>: he helps them move forward, at their own pace.",
+  t4: "🤫 <strong>A confidant</strong>: he keeps everything to himself; you can tell him anything, like a friend.",
+  what: "ZeMowg is the <strong>chocolate version</strong> of Vac, Socrates' dog. He is the avatar of <strong>Mowgli</strong>, an adorable chocolate Labrador.",
+  credit: "🎨 Vac, Socrates' dog, was created by the artist <strong>Xavier</strong> (<em>L'Émotif de Xavier – graphismes narratifs</em>). ZeMowg is one of his versions.",
+  realAlt: "Mowgli, a chocolate Labrador, lying on the tiles and looking to the side",
+  realTitle: "🐶 The real Mowgli",
+  realText: "Meet Mowgli, the adorable chocolate Labrador whose avatar is ZeMowg.",
+  more: "📸 More about Mowgli",
+  baby: "🍼 Baby", teen: "🎒 Teenager", today: "🐕 Today",
+  f1: "Snug and warm", f1Alt: "Baby Mowgli lying on a soft cushion",
+  f2: "Striking a pose", f2Alt: "Baby Mowgli sitting against a wall, striking a pose",
+  f3: "Already a gamer!", f3Alt: "Baby Mowgli chewing on a game controller",
+  f4: "Checking the dishes", f4Alt: "Baby Mowgli sitting on the dishwasher door",
+  f5: "Big nap", f5Alt: "Baby Mowgli sleeping on a blanket",
+  f6: "Nose in the air", f6Alt: "Teenage Mowgli looking up, next to a garden chair",
+  f7: "So cool", f7Alt: "Teenage Mowgli wearing sunglasses",
+  f8: "Ears in the wind", f8Alt: "Teenage Mowgli with his head in the wind, on a car ride",
+  f9: "With his cuddly toy", f9Alt: "Teenage Mowgli holding his blue cuddly toy in his mouth",
+  f10: "His honey-coloured eyes", f10Alt: "Portrait of grown-up Mowgli and his honey-coloured eyes",
+  f11: "The star", f11Alt: "Grown-up Mowgli in black and white, wearing sunglasses",
+  f12: "Big yawn in the sun", f12Alt: "Mowgli yawning in the sun, next to a rabbit cuddly toy",
+  f13: "Cuddles on the sofa", f13Alt: "Mowgli lying on his back, nibbling a T-shirt",
+  storyTitle: "The story of Vac",
+  listenStory: "🔊 Listen to the story",
+  s1: "Vac was a real dog: a <strong>Brittany spaniel</strong>. He was the dog of Xavier's uncle, raised by his grandparents in Belcaire, in the Pyrenees.",
+  s2: "As a child, on holiday, Xavier loved watching him on summer afternoons. Later, he turned him into a drawing made only of lines: Socrates' dog.",
+  quote: "“Dog that I am, dogs that we are. Vac was a dog. A Brittany spaniel. […] The dog of your childhood, the dog of your adulthood.”\n          <footer>— Xavier, <em>Vac le chien, un portrait pour traits</em> (translated)</footer>",
+  familyTitle: "Vac's family",
+  familyText: "Vac changes colour and material: as a sculpture, on a canvas, on a T-shirt… and in chocolate.",
+  v1: "<strong>White Vac</strong><br>in 3D", v1Alt: "Vac as a white sculpture",
+  v2: "<strong>Blue Vac</strong><br>on canvas", v2Alt: "Black Vac on a blue canvas",
+  v3: "<strong>Yellow Vac</strong><br>on a T-shirt", v3Alt: "Yellow Vac on a black T-shirt",
+  v4: "<strong>ZeMowg</strong><br>chocolate", v4Alt: "ZeMowg, Vac in chocolate",
+  todo: "Test page: texts to be reviewed and completed.",
+  stop: "⏹ Stop",
+};
+const FR = {};                                  // le texte d'origine de la page, gardé au chargement
+for (const el of document.querySelectorAll("[data-t]")) FR[el.dataset.t] = el.innerHTML;
+for (const el of document.querySelectorAll("[data-t-alt]")) FR[el.dataset.tAlt] = el.alt;
+FR.stop = "⏹ Arrêter";
+
+const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+function startLang() {
+  const q = new URLSearchParams(location.search).get("lang");
+  const l = q || store("kiboo.zemowg.lang") || store("kiboo.lang") || navigator.language || "fr";
+  return /^fr/i.test(l) ? "fr" : "en";
+}
+let lang = startLang();
+const tr = k => (lang === "en" ? EN : FR)[k] ?? FR[k];
+function applyLang(l, save) {
+  lang = l;
+  if (save) store("kiboo.zemowg.lang", l);
+  document.documentElement.lang = l;
+  for (const el of document.querySelectorAll("[data-t]")) el.innerHTML = tr(el.dataset.t);
+  for (const el of document.querySelectorAll("[data-t-alt]")) el.alt = tr(el.dataset.tAlt);
+  for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", b.dataset.lang === l);
+  document.dispatchEvent(new Event("zemowg-lang"));
+}
+for (const b of document.querySelectorAll("[data-lang]")) b.onclick = () => applyLang(b.dataset.lang, true);
+applyLang(lang, false);
+
+/* La voix de ZeMowg : la voix d'homme la plus sympa de l'appareil dans la langue de la page
+   (de préférence une voix « naturelle »), et de temps en temps (pas souvent) un petit
+   aboiement doux, fait avec Web Audio (pas de fichier son). Un deuxième clic sur le bouton
+   arrête la lecture. */
 (() => {
   const ok = "speechSynthesis" in window;
-  // Voix d'homme françaises connues, de la plus chaleureuse à la moins sympa.
-  const MALE = ["Thomas", "Henri", "Paul", "Rémy", "Antoine", "Nicolas", "Jérôme", "Mathieu", "Daniel", "Claude", "Fabrice", "Alain", "Jacques"];
+  // Voix d'homme connues, de la plus chaleureuse à la moins sympa.
+  const MALE = {
+    fr: ["Thomas", "Henri", "Paul", "Rémy", "Antoine", "Nicolas", "Jérôme", "Mathieu", "Daniel", "Claude", "Fabrice", "Alain", "Jacques"],
+    en: ["Daniel", "Guy", "Ryan", "Thomas", "Arthur", "Oliver", "George", "Alex", "Eric", "Aaron", "Fred", "Gordon", "Rishi", "UK English Male"],
+  };
+  const LOCALE = { fr: "fr-FR", en: "en-GB" };
+  const RATE = { fr: 1.12, en: 1.0 };
   const fine = v => /natural|online|premium|enhanced|amélior|neural|siri/i.test(v.name);
-  let voices = [];
-  const load = () => { voices = speechSynthesis.getVoices().filter(v => /^fr/i.test(v.lang)); show(); };
+  let all = [];
+  const voices = () => all.filter(v => v.lang.toLowerCase().startsWith(lang));
+  const load = () => { all = speechSynthesis.getVoices(); show(); };
   function pickVoice() {
-    for (const good of [true, false]) for (const n of MALE) {
-      const v = voices.find(x => x.name.includes(n) && fine(x) === good);
+    const list = voices();
+    for (const good of [true, false]) for (const n of MALE[lang]) {
+      const v = list.find(x => x.name.includes(n) && fine(x) === good);
       if (v) return v;
     }
-    return voices.find(v => /\bmale\b|homme/i.test(v.name)) || voices[0] || null;
+    return list.find(v => /\bmale\b|homme/i.test(v.name)) || list[0] || null;
   }
   const buttons = [...document.querySelectorAll("[data-say]")];
-  const show = () => buttons.forEach(b => { b.hidden = !voices.length; });
+  const show = () => buttons.forEach(b => { b.hidden = !voices().length; });
   if (ok) { load(); speechSynthesis.addEventListener("voiceschanged", load); }
 
   // Le texte à lire : la bulle de ZeMowg, ou l'histoire (titre de la citation compris).
   const TEXT = {
-    hello: () => document.getElementById("say-hello").textContent.replace(/[«»]/g, ""),
+    hello: () => document.getElementById("say-hello").textContent.replace(/[«»“”]/g, ""),
     story: () => [...document.querySelectorAll("[data-say=story] ~ p, [data-say=story] ~ blockquote")]
-      .map(e => e.textContent.replace(/[«»—\[\]…]/g, " ")).join(" "),
+      .map(e => e.textContent.replace(/[«»“”—\[\]…]/g, " ")).join(" "),
   };
 
   /* ---------- Le petit aboiement ---------- */
@@ -215,14 +302,11 @@
 
   /* ---------- La lecture ---------- */
   let playing = null, run = 0;
-  function look(b, on) {
-    b.setAttribute("aria-pressed", on);
-    b.textContent = on ? "⏹ Arrêter" : b.dataset.label;
-  }
+  const look = (b, on) => { b.setAttribute("aria-pressed", on); b.innerHTML = tr(on ? "stop" : b.dataset.t); };
   function sayOne(text, v) {
     return new Promise(resolve => {
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = "fr-FR"; u.voice = v; u.rate = 1.12; u.pitch = 1.05;
+      u.lang = LOCALE[lang]; u.voice = v; u.rate = RATE[lang]; u.pitch = 1.05;
       u.onend = u.onerror = resolve;
       speechSynthesis.speak(u);
     });
@@ -241,16 +325,16 @@
     }
     if (playing === b) { playing = null; look(b, false); }
   }
-  for (const b of buttons) {
-    b.dataset.label = b.textContent;
-    b.onclick = () => {
-      speechSynthesis.cancel(); run++;
-      if (playing === b) { playing = null; look(b, false); return; }
-      if (playing) look(playing, false);
-      playing = b; look(b, true);
-      say(b);
-    };
-  }
+  function stopAll() { if (ok) speechSynthesis.cancel(); run++; if (playing) look(playing, false); playing = null; }
+  for (const b of buttons) b.onclick = () => {
+    const again = playing === b;
+    stopAll();
+    if (again) return;
+    playing = b; look(b, true);
+    say(b);
+  };
+  // Changement de langue : on arrête de parler et on montre les boutons s'il y a une voix.
+  document.addEventListener("zemowg-lang", () => { stopAll(); show(); });
 })();
 </script>
 </body>
