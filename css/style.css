@@ -603,6 +603,10 @@ body.intro-open { overflow: hidden; }
   .intro-run { display: none; }
   .intro-run .card, .intro-big { animation: none; }
 }
+.intro-deck { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 14px; color: var(--felt-ink); font-weight: 600; }
+.intro-deck > span { margin-right: 4px; }
+.intro-deck button { font: inherit; font-weight: 600; cursor: pointer; padding: 6px 16px; border-radius: 999px; border: 2px solid rgba(255,255,255,0.45); background: transparent; color: var(--felt-ink); }
+.intro-deck button[aria-pressed="true"] { background: var(--felt-ink); color: var(--felt); border-color: var(--felt-ink); }
 .intro-langs { position: absolute; top: 12px; left: 12px; z-index: 4; display: flex; gap: 4px; }
 .intro-langs button { font: inherit; font-weight: 600; font-size: 0.85rem; cursor: pointer; padding: 3px 9px; border-radius: 999px; border: 2px solid rgba(255,255,255,0.35); background: transparent; color: var(--felt-ink); }
 .intro-langs button[aria-pressed="true"] { background: var(--felt-ink); color: var(--felt); border-color: var(--felt-ink); }

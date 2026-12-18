@@ -88,7 +88,7 @@ Les présentations sont lues à voix haute (bouton Son). L'accueil a sa propre l
 
 ### Jeu de cartes : Classique ou Nouveau
 
-Dans 🎵 Ambiance, le menu **Jeu de cartes** propose deux decks. **Nouveau** garde 33 cartes et en remplace 7 (pas de chien ni de cochon, pas de fée, de policier, de cow-boy ni de coiffe à plumes) :
+On choisit le deck dès l'**écran d'accueil** (boutons 🃏 Jeu de cartes : Classique / Nouveau) ou dans 🎵 Ambiance (menu **Jeu de cartes**). **Nouveau** garde 33 cartes et en remplace 7 (pas de chien ni de cochon, pas de fée, de policier, de cow-boy ni de coiffe à plumes) :
 
 | Carte | Classique | Nouveau |
 |---|---|---|
@@ -100,7 +100,7 @@ Dans 🎵 Ambiance, le menu **Jeu de cartes** propose deux decks. **Nouveau** ga
 | jaune 3 | Lasso, le cow-boy | Calame, le calligraphe |
 | jaune 4 | Lina, guide de la forêt | Tableau, la maîtresse |
 
-Les règles et les cartes (couleur, valeur) ne changent pas : seuls les images, les prénoms, les présentations, la parade (4 modes), le texte d'accueil des métiers et les bruits de ces 7 personnages changent, en français, anglais et italien. Le choix est gardé dans le navigateur (`kiboo.deck`) ; en changer recharge la page. Code et textes : `js/deck.js` (chargé après `lang/*.js` et `js/images.js`). La maquette et les grandes images sont dans le dépôt ZeMowg (`deck-adapte/`).
+Les règles et les cartes (couleur, valeur) ne changent pas : seuls les images, les prénoms, les présentations, la parade (4 modes), le texte d'accueil des métiers et les bruits de ces 7 personnages changent, en français, anglais et italien. Le choix est gardé dans le navigateur (`kiboo.deck`) et s'applique tout de suite, sans recharger la page ni demander de confirmation (les fenêtres `confirm` ne s'affichent pas dans toutes les pages). Code et textes : `js/deck.js` (chargé après `lang/*.js` et `js/images.js`). La maquette et les grandes images sont dans le dépôt ZeMowg (`deck-adapte/`).
 
 ## Atout
 

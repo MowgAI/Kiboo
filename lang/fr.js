@@ -359,7 +359,6 @@
     "setup.deck": "Jeu de cartes",
     "setup.deck.classique": "Classique",
     "setup.deck.nouveau": "Nouveau",
-    "setup.deck.confirm": "Changer de jeu de cartes recharge Kiboo : la donne en cours recommence.",
     "goat.title": "Le carré de Coco, mode Goat",
     "goat.intro": "Goat remplit le carré tout seul pendant la donne et explique chaque déduction : défausses, totaux à 10, cartes déjà jouées et règle d'entame. En jaune : ce qu'il vient de trouver. « 3–6 » : entre 3 et 6, ce qui est encore possible.",
     "goat.why": "Les déductions de Goat (la plus récente en haut) :",

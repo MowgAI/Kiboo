@@ -109,6 +109,9 @@ const Intro = (() => {
     return Rewards.personalize((all[I18N.lang] && all[I18N.lang][key]) || (all.fr && all.fr[key]) || "", { s, v });
   };
 
+  // Changement de jeu de cartes (accueil ou réglages) : on redessine la vue ouverte.
+  document.addEventListener("kiboo:deck", () => { if (!box.hidden) { Voice.stop(); again(); } });
+
   /* ---------- La fenêtre ---------- */
   const box = document.createElement("div");
   box.className = "intro";
@@ -146,6 +149,9 @@ const Intro = (() => {
           <button class="act ghost" type="button" data-a="characters"><span class="emo" aria-hidden="true">🎭</span>${T("intro.characters")}</button>
           <button class="act ghost" type="button" data-a="parade"><span class="emo" aria-hidden="true">🎪</span>${T("intro.parade")}</button>
         </div>
+        <div class="intro-deck" role="group" aria-label="${T("setup.deck")}"><span><span class="emo" aria-hidden="true">🃏</span> ${T("setup.deck")}</span>
+          ${["classique", "nouveau"].map(d => `<button type="button" data-deck="${d}" aria-pressed="${KIBOO_DECK.current === d}">${T("setup.deck." + d)}</button>`).join("")}
+        </div>
         <label class="check intro-off"><input type="checkbox" data-a="off"${off ? " checked" : ""}> ${T("intro.noShow")}</label>
       </div>
       <button class="act ghost intro-skip" type="button" data-a="skip">${T("intro.skip")} ⏭</button>
@@ -162,6 +168,8 @@ const Intro = (() => {
     box.querySelector("[data-a=families]").onclick = () => families(0);
     box.querySelector("[data-a=characters]").onclick = () => characters(0);
     box.querySelector("[data-a=parade]").onclick = () => parade(0);
+    // Le jeu de cartes, classique ou nouveau (js/deck.js) : l'accueil se redessine avec les bonnes cartes.
+    for (const b of box.querySelectorAll("[data-deck]")) b.onclick = () => KIBOO_DECK.set(b.dataset.deck);
     box.querySelector("[data-a=off]").onchange = e => {
       off = e.target.checked;
       try { localStorage.setItem(KEY, off ? "1" : "0"); } catch (err) { /* idem */ }

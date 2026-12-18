@@ -379,28 +379,55 @@ window.KIBOO_DECK = (() => {
     sprinkle: { fam0: ["meow", "hooves", "falcon", "camel", "squeak", "boing"], fam3: ["twinkle", "keys", "refwhistle"] },
   };
 
-  if (deck === "nouveau") {
-    for (const k of NEW) IMAGES[k] = `assets/cards-nouveau/${k}.webp`;
-    const P = window.KIBOO_PARADE || {}, C = window.KIBOO_CHARACTERS || {}, M = window.PARADE_MODES || {}, L = window.KIBOO_LANGS || {};
-    for (const lang of ["fr", "en", "it"]) {
-      if (P.names && P.names[lang]) Object.assign(P.names[lang], NAMES[lang]);
-      if (P[lang]) Object.assign(P[lang], PARADE[lang]);
-      if (C[lang]) Object.assign(C[lang], CHARACTERS[lang]);
-      for (const mode of ["bebe", "drole", "mechant"]) if (M[lang] && M[lang][mode]) Object.assign(M[lang][mode], MODES[lang][mode]);
-      if (L[lang]) L[lang]["intro.fam.3"] = INTRO_JOBS[lang];
+  // Les données d'origine (deck classique) des 7 cartes, gardées pour pouvoir revenir en arrière.
+  const P = window.KIBOO_PARADE || {}, C = window.KIBOO_CHARACTERS || {}, M = window.PARADE_MODES || {}, L = window.KIBOO_LANGS || {};
+  const LANGS = ["fr", "en", "it"], MODE_NAMES = ["bebe", "drole", "mechant"];
+  const pickKeys = obj => Object.fromEntries(NEW.filter(k => obj && k in obj).map(k => [k, obj[k]]));
+  const CLASSIC = {
+    images: pickKeys(IMAGES),
+    gender: pickKeys(P.gender),
+    names: Object.fromEntries(LANGS.map(l => [l, pickKeys(P.names && P.names[l])])),
+    parade: Object.fromEntries(LANGS.map(l => [l, pickKeys(P[l])])),
+    characters: Object.fromEntries(LANGS.map(l => [l, pickKeys(C[l])])),
+    modes: Object.fromEntries(LANGS.map(l => [l, Object.fromEntries(MODE_NAMES.map(m => [m, pickKeys(M[l] && M[l][m])]))])),
+    introJobs: Object.fromEntries(LANGS.map(l => [l, L[l] && L[l]["intro.fam.3"]])),
+  };
+  const NOUVEAU = {
+    images: Object.fromEntries(NEW.map(k => [k, `assets/cards-nouveau/${k}.webp`])),
+    gender: GENDER, names: NAMES, parade: PARADE, characters: CHARACTERS,
+    modes: MODES, introJobs: INTRO_JOBS,
+  };
+
+  // Met en place les images, textes et bruits d'un deck, sans recharger la page.
+  function apply(d) {
+    const D = d === "nouveau" ? NOUVEAU : CLASSIC;
+    Object.assign(IMAGES, D.images);
+    if (P.gender) Object.assign(P.gender, D.gender);
+    for (const l of LANGS) {
+      if (P.names && P.names[l]) Object.assign(P.names[l], D.names[l]);
+      if (P[l]) Object.assign(P[l], D.parade[l]);
+      if (C[l]) Object.assign(C[l], D.characters[l]);
+      for (const m of MODE_NAMES) if (M[l] && M[l][m]) Object.assign(M[l][m], D.modes[l][m]);
+      if (L[l] && D.introJobs[l]) L[l]["intro.fam.3"] = D.introJobs[l];
     }
-    if (P.gender) Object.assign(P.gender, GENDER);
   }
+  if (deck === "nouveau") apply(deck);
 
   const api = {
-    current: deck,
-    sounds: deck === "nouveau" ? SOUNDS : null,
-    // Change de deck : on garde le choix et on recharge la page (une partie en cours repart de zéro).
+    get current() { return deck; },
+    sounds: SOUNDS,
+    // Change de deck tout de suite : images, textes et bruits ; le choix est gardé dans le navigateur.
     set(v) {
       if (v !== "nouveau") v = "classique";
       if (v === deck) return;
+      deck = v;
       try { localStorage.setItem(KEY, v); } catch (e) { /* tant pis : le choix ne sera pas gardé */ }
-      location.reload();
+      apply(v);
+      if (window.Sound && Sound.deck) Sound.deck(v);
+      const sel = document.getElementById("cfg-deck");
+      if (sel) sel.value = v;
+      if (typeof render === "function" && typeof game !== "undefined" && game) { try { render(); } catch (e) { /* table pas encore prête */ } }
+      document.dispatchEvent(new CustomEvent("kiboo:deck", { detail: v }));
     },
   };
 
@@ -408,10 +435,7 @@ window.KIBOO_DECK = (() => {
   const sel = document.getElementById("cfg-deck");
   if (sel) {
     sel.value = deck;
-    sel.addEventListener("change", () => {
-      if (!confirm(I18N.t("setup.deck.confirm"))) { sel.value = deck; return; }
-      api.set(sel.value);
-    });
+    sel.addEventListener("change", () => api.set(sel.value));
   }
 
   return api;

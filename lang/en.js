@@ -356,7 +356,6 @@
     "setup.deck": "Card deck",
     "setup.deck.classique": "Classic",
     "setup.deck.nouveau": "New",
-    "setup.deck.confirm": "Changing the card deck reloads Kiboo: the current deal starts again.",
     "goat.title": "Coco's square, Goat mode",
     "goat.intro": "Goat fills in the square by itself during the deal and explains each deduction: discards, totals of 10, cards already played and the opening lead rule. In yellow: what it has just found. “3–6”: between 3 and 6, what is still possible.",
     "goat.why": "Goat's deductions (most recent first):",

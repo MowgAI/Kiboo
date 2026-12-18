@@ -163,8 +163,9 @@ const Sound = (() => {
     "yellow-1": ["whistle"], "yellow-2": ["sparkle"], "yellow-3": ["hooves"], "yellow-4": ["forest"], "yellow-5": ["refwhistle"],
     "yellow-6": ["hmm"], "yellow-7": ["heartbeat"], "yellow-8": ["siren"], "yellow-9": ["rocket"], "yellow-10": ["bubbles"],
   };
-  const DECK = (window.KIBOO_DECK || {}).sounds;   // deck « nouveau » : bruits des 7 nouveaux personnages
-  if (DECK) Object.assign(CHARACTER, DECK.character);
+  // Jeu de cartes « nouveau » (js/deck.js) : bruits des 7 nouveaux personnages et des musiques de famille.
+  const DECK = (window.KIBOO_DECK || {}).sounds;
+  const CLASSIC_CHAR = DECK ? Object.fromEntries(Object.keys(DECK.character).map(k => [k, CHARACTER[k]])) : {};
 
   /* ---------- Les musiques ----------
      Une piste : tempo (croches par minute = tempo × 2), mélodie en croches
@@ -213,7 +214,14 @@ const Sound = (() => {
       melody: [62, 66, 69, 66, 74, 0, 69, 0, 71, 69, 67, 66, 64, 0, 0, 0, 67, 71, 74, 71, 76, 74, 71, 67, 69, 66, 64, 66, 62, 0, 0, 0],
       bass: [38, 45, 38, 45, 43, 50, 45, 52, 43, 50, 43, 50, 45, 52, 38, 0] }],
   };
-  if (DECK) for (const [fam, list] of Object.entries(DECK.sprinkle)) TRACKS[fam].forEach(tr => { tr.sprinkle = list; });
+  const CLASSIC_SPRINKLE = DECK ? Object.fromEntries(Object.keys(DECK.sprinkle).map(f => [f, TRACKS[f].map(tr => tr.sprinkle)])) : {};
+  function deck(d) {
+    if (!DECK) return;
+    const nouveau = d === "nouveau";
+    Object.assign(CHARACTER, nouveau ? DECK.character : CLASSIC_CHAR);
+    for (const f of Object.keys(DECK.sprinkle)) TRACKS[f].forEach((tr, i) => { tr.sprinkle = nouveau ? DECK.sprinkle[f] : CLASSIC_SPRINKLE[f][i]; });
+  }
+  deck((window.KIBOO_DECK || {}).current);
 
   function drum(out, c, t, heavy) {
     if (c === "k" || c === "x") tone(out, { f: heavy ? 110 : 150, to: 40, t, d: heavy ? 0.3 : 0.15, type: "sine", v: heavy ? 0.9 : 0.6 });
@@ -308,5 +316,5 @@ const Sound = (() => {
     S[name](ctx.currentTime + 0.01, sfxGain, arg);
   }
 
-  return { music, sfx, character, duck, unlock };
+  return { music, sfx, character, duck, unlock, deck };
 })();

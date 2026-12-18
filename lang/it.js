@@ -363,7 +363,6 @@
     "setup.deck": "Mazzo di carte",
     "setup.deck.classique": "Classico",
     "setup.deck.nouveau": "Nuovo",
-    "setup.deck.confirm": "Cambiare mazzo ricarica Kiboo: la smazzata in corso ricomincia.",
     "goat.title": "Il quadrato di Coco, modalità Goat",
     "goat.intro": "Goat riempie il quadrato da solo durante la smazzata e spiega ogni deduzione: scarti, totali a 10, carte già giocate e regola d'attacco. In giallo: quello che ha appena trovato. «3–6»: tra 3 e 6, quello che è ancora possibile.",
     "goat.why": "Le deduzioni di Goat (la più recente in alto):",
