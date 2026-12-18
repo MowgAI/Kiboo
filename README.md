@@ -54,6 +54,7 @@ python3 -m http.server 8000
 - `js/exercises.js` : exercices (compter sa main, couleur la plus longue, cartes jouables)
 - `js/game.js` : règles, robots (la table tourne pour que la place du joueur humain, Sud, Ouest ou Est, soit toujours en bas), état de la partie, affichage et réglages
 - `assets/cards/` : images des 40 cartes (WebP)
+- `assets/cards-nouveau/` et `js/deck.js` : le jeu de cartes « Nouveau » (voir ci-dessous)
 
 ## Langues
 
@@ -82,8 +83,24 @@ Les présentations sont lues à voix haute (bouton Son). L'accueil a sa propre l
   Goat et les questions ne servent qu'au déclarant : ils sont grisés pour les autres places.
   Les autres réglages (les trois groupes ci-dessous) sont aussi dans cet écran : la partie ne commence qu'au clic sur « Commencer la partie ». Ils retournent ensuite au-dessus de la table.
 - Ces cinq choix restent en gros boutons en haut des réglages pendant le jeu (ils valent pour la donne suivante).
-- Les autres réglages sont rangés dans **trois groupes repliables** : 🤖 Joueurs et robots (robot de chaque place, vitesse), 💡 Aides et apprentissage (carré de Coco, jeux ouverts, meilleurs coups, explications de Piperno, mode évaluation), 🎵 Ambiance (musique, bruitages, lecture à voix haute, voix).
+- Les autres réglages sont rangés dans **trois groupes repliables** : 🤖 Joueurs et robots (robot de chaque place, vitesse), 💡 Aides et apprentissage (carré de Coco, jeux ouverts, meilleurs coups, explications de Piperno, mode évaluation), 🎵 Ambiance (jeu de cartes, musique, bruitages, lecture à voix haute, voix).
 - Code : `js/setup.js`.
+
+### Jeu de cartes : Classique ou Nouveau
+
+Dans 🎵 Ambiance, le menu **Jeu de cartes** propose deux decks. **Nouveau** garde 33 cartes et en remplace 7 (pas de chien ni de cochon, pas de fée, de policier, de cow-boy ni de coiffe à plumes) :
+
+| Carte | Classique | Nouveau |
+|---|---|---|
+| bleu 2 | Plume, l'oiseau | Galop, le cheval |
+| bleu 4 | Filou, le chien | Éclair, le faucon |
+| bleu 5 | Rosette, le cochon | Dune, le chameau |
+| jaune 1 | Martin, le policier | Astrolabe, l'astronome |
+| jaune 2 | Féeline, la fée | Pixel, l'informaticienne |
+| jaune 3 | Lasso, le cow-boy | Calame, le calligraphe |
+| jaune 4 | Lina, guide de la forêt | Tableau, la maîtresse |
+
+Les règles et les cartes (couleur, valeur) ne changent pas : seuls les images, les prénoms, les présentations, la parade (4 modes), le texte d'accueil des métiers et les bruits de ces 7 personnages changent, en français, anglais et italien. Le choix est gardé dans le navigateur (`kiboo.deck`) ; en changer recharge la page. Code et textes : `js/deck.js` (chargé après `lang/*.js` et `js/images.js`). La maquette et les grandes images sont dans le dépôt ZeMowg (`deck-adapte/`).
 
 ## Atout
 

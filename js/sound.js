@@ -123,6 +123,13 @@ const Sound = (() => {
     refwhistle: (t, o) => [[0, 0.12], [0.18, 0.12], [0.36, 0.45]].forEach(([x, d]) => tone(o, { f: 2900, t: t + x, d, type: "sine", v: 0.2, vib: [30, 150] })),
     sparkle: (t, o) => [88, 91, 96, 100, 103].forEach((n, i) => tone(o, { f: hz(n), t: t + i * 0.06, d: 0.2, type: "sine", v: 0.13 })),
     hooves: (t, o) => [0, 0.14, 0.32, 0.46, 0.64, 0.78].forEach((x, i) => tone(o, { f: i % 2 ? 700 : 900, t: t + x, d: 0.05, type: "sine", v: 0.28 })),
+    // Deck « nouveau » (js/deck.js)
+    falcon: (t, o) => [0, 0.32].forEach(x => tone(o, { f: 2400, to: 1500, t: t + x, d: 0.26, type: "sawtooth", v: 0.16, bp: 2400, q: 4, vib: [24, 50] })),
+    camel: (t, o) => { tone(o, { f: 150, mid: 210, to: 120, t, d: 0.55, type: "sawtooth", v: 0.22, vib: [14, 12], lp: 700 }); noise(o, { t: t + 0.05, d: 0.4, v: 0.08, lp: 500 }); },
+    twinkle: (t, o) => [96, 103, 100, 108].forEach((n, i) => tone(o, { f: hz(n), t: t + i * 0.11, d: 0.28, type: "sine", v: 0.1 })),
+    keys: (t, o) => [0, 0.08, 0.15, 0.26, 0.33, 0.45].forEach(x => noise(o, { t: t + x, d: 0.025, v: 0.22, bp: 3500, q: 2 })),
+    scratch: (t, o) => [0, 0.22, 0.4].forEach((x, i) => noise(o, { t: t + x, d: 0.16, v: 0.12, bp: 5000 + i * 600, q: 3 })),
+    chalk: (t, o) => [0, 0.2, 0.32].forEach(x => { noise(o, { t: t + x, d: 0.09, v: 0.12, bp: 2800, q: 2 }); tone(o, { f: 1700, t: t + x, d: 0.03, type: "sine", v: 0.04 }); }),
     forest: (t, o) => { tone(o, { f: 2000, mid: 2600, to: 1900, t, d: 0.3, type: "sine", v: 0.15 }); tone(o, { f: 2200, mid: 2900, to: 2100, t: t + 0.4, d: 0.3, type: "sine", v: 0.15 }); },
     hmm: (t, o) => tone(o, { f: 180, mid: 210, to: 160, t, d: 0.6, type: "triangle", v: 0.35 }),
     heartbeat: (t, o) => [0, 0.16, 0.7, 0.86].forEach(x => tone(o, { f: 70, to: 45, t: t + x, d: 0.14, type: "sine", v: 0.55 })),
@@ -156,6 +163,8 @@ const Sound = (() => {
     "yellow-1": ["whistle"], "yellow-2": ["sparkle"], "yellow-3": ["hooves"], "yellow-4": ["forest"], "yellow-5": ["refwhistle"],
     "yellow-6": ["hmm"], "yellow-7": ["heartbeat"], "yellow-8": ["siren"], "yellow-9": ["rocket"], "yellow-10": ["bubbles"],
   };
+  const DECK = (window.KIBOO_DECK || {}).sounds;   // deck « nouveau » : bruits des 7 nouveaux personnages
+  if (DECK) Object.assign(CHARACTER, DECK.character);
 
   /* ---------- Les musiques ----------
      Une piste : tempo (croches par minute = tempo × 2), mélodie en croches
@@ -204,6 +213,7 @@ const Sound = (() => {
       melody: [62, 66, 69, 66, 74, 0, 69, 0, 71, 69, 67, 66, 64, 0, 0, 0, 67, 71, 74, 71, 76, 74, 71, 67, 69, 66, 64, 66, 62, 0, 0, 0],
       bass: [38, 45, 38, 45, 43, 50, 45, 52, 43, 50, 43, 50, 45, 52, 38, 0] }],
   };
+  if (DECK) for (const [fam, list] of Object.entries(DECK.sprinkle)) TRACKS[fam].forEach(tr => { tr.sprinkle = list; });
 
   function drum(out, c, t, heavy) {
     if (c === "k" || c === "x") tone(out, { f: heavy ? 110 : 150, to: 40, t, d: heavy ? 0.3 : 0.15, type: "sine", v: heavy ? 0.9 : 0.6 });
